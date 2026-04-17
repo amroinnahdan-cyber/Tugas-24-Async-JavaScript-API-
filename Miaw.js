@@ -24,3 +24,30 @@ async function getUser() {
 
 // Jangan lupa panggil fungsinya
 getUser();
+
+
+//Soal 2
+async function getUserid(id) {
+    try {
+        // Gunakan backtick (`) dan ${id} agar dinamis
+        const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+        
+        if (!response.ok) {
+            // Jika ID tidak ada (misal id: 99), dia akan masuk ke sini
+            console.log("User tidak ditemukan");
+            return;
+        }
+
+        const hasil = await response.json();
+        
+        // Menampilkan Nama dan Email sesuai tugas
+        console.log(`Nama: ${hasil.name}`);
+        console.log(`Email: ${hasil.email}`);
+        
+    } catch (error) {
+        console.error("Terjadi kesalahan jaringan:", error);
+    }
+}
+
+getUserid(2);
+
